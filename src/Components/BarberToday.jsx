@@ -43,6 +43,7 @@ const BarberToday = ({ user, theme = 'dark' }) => {
         url += `&startDate=${customDate}`;
       }
       const res = await api.get(url);
+      console.log("Fetched Bookings:", res.data);
       const data = res.data?.data || res.data || [];
       setBookings(Array.isArray(data) ? data : []);
     } catch (err) {

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { React, useState, useEffect } from 'react';
 import { api } from '../utils/api';
 
 const BookingsManagement = ({ theme = 'dark' }) => {
@@ -253,7 +253,7 @@ const BookingsManagement = ({ theme = 'dark' }) => {
                     </tr>
 
                     {isExpanded && (
-                      <tr>
+                      <tr key={booking._id}>
                         <td colSpan="6" className={theme === 'dark' ? 'bg-dark text-white' : 'bg-light'}>
                           {/* Expanded content */}
                           <div className="p-3">
