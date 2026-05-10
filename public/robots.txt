@@ -1,0 +1,8 @@
+# robots.txt for MudCutz production deployment
+# Block internal dashboard and API routes from crawlers.
+# Public crawler access is allowed for the app root if needed.
+User-agent: *
+Disallow: /api/
+Disallow: /admin
+Disallow: /barber
+Disallow: /login
