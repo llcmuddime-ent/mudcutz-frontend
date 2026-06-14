@@ -1,10 +1,10 @@
-// cutzAPP/frontend/src/api/auth.js
-const API_BASE = '/api/v1';
+const BACKEND_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '');
+const API_BASE = import.meta.env.VITE_MODE === 'development' ? '/api/v1' : `  ${BACKEND_BASE_URL}/api/v1`;
 
 export const loginUser = async (email, password) => {
   const res = await fetch(`${API_BASE}/auth/login`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
     body: JSON.stringify({ email, password }),
   });
   return res.json();
@@ -14,6 +14,7 @@ export const getCurrentUser = async (token) => {
   const res = await fetch(`${API_BASE}/auth/me`, {
     headers: {
       'Content-Type': 'application/json',
+      'ngrok-skip-browser-warning': 'true',
       Authorization: `Bearer ${token}`,
     },
   });
@@ -26,6 +27,7 @@ export const apiRequest = async (endpoint, options = {}) => {
   const config = {
     headers: {
       'Content-Type': 'application/json',
+      'ngrok-skip-browser-warning': 'true',
       ...(token && { Authorization: `Bearer ${token}` }),
     },
     ...options,
